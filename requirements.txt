@@ -1,0 +1,28 @@
+# Cau-evo2 Python dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Core framework ──────────────────────────────────────────
+torch>=2.0.0
+# BioNeMo Framework v2.6+ must be installed separately from NVIDIA NGC
+# See: https://docs.nvidia.com/bionemo-framework/latest/
+
+# ── Web backend ──────────────────────────────────────────────
+django>=4.2.0
+djangorestframework>=3.14.0
+django-cors-headers>=4.0.0
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+python-multipart>=0.0.6
+
+# ── Bioinformatics ────────────────────────────────────────────
+biopython>=1.81
+
+# ── Data / scientific ─────────────────────────────────────────
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# ── Utilities ─────────────────────────────────────────────────
+pyyaml>=6.0
+tqdm>=4.65.0
+requests>=2.31.0

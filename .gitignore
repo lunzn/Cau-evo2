@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Model weights (large files — host on Hugging Face / Zenodo)
+*.pt
+*.pth
+*.ckpt
+*.nemo
+checkpoints/
+models/
+
+# Raw genome FASTA files (large — download via scripts)
+data/raw/*.fa
+data/raw/*.fasta
+data/raw/*.fa.gz
+data/processed/
+
+# Django
+*.sqlite3
+backend/staticfiles/
+backend/media/
+backend/.env
+
+# Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log

@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  # ── Django REST API ────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cau-evo2-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro          # gene dataset FASTA files (read-only)
+      - ./backend:/app
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings_prod
+      - INFERENCE_SERVICE_URL=http://inference:8001
+    depends_on:
+      - inference
+    restart: unless-stopped
+
+  # ── FastAPI Model Inference Service ───────────────────────
+  inference:
+    build:
+      context: ./inference_service
+      dockerfile: Dockerfile
+    container_name: cau-evo2-inference
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./models:/app/models:ro      # fine-tuned model weights (read-only)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # ── Vue 3 Frontend (Nginx) ────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cau-evo2-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

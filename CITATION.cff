@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use Cau-evo2, please cite it using the metadata below."
+title: "Cau-evo2: An Integrated Software System for Crop Genomic Element Generation and Analysis"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Longzheng
+    affiliation: "College of Information and Electrical Engineering, China Agricultural University"
+  - family-names: Ding
+    given-names: Kaifeng
+    affiliation: "College of Information and Electrical Engineering, China Agricultural University"
+  - family-names: He
+    given-names: Manman
+    affiliation: "College of Information and Electrical Engineering, China Agricultural University"
+  - family-names: Wang
+    given-names: Yaojun
+    email: wangyaojun@cau.edu.cn
+    affiliation: "College of Information and Electrical Engineering, China Agricultural University"
+repository-code: "https://github.com/lunzn/Cau-evo2"
+url: "https://cau-evo2.shennong.cc/"
+license: MIT
+version: "1.0.0"
+date-released: "2026"
+preferred-citation:
+  type: article
+  title: "Cau-evo2: an integrated software system for crop genomic element generation and analysis"
+  authors:
+    - family-names: Liu
+      given-names: Longzheng
+    - family-names: Ding
+      given-names: Kaifeng
+    - family-names: He
+      given-names: Manman
+    - family-names: Wang
+      given-names: Yaojun
+  journal: "BMC Bioinformatics"
+  year: 2026

@@ -1,0 +1,45 @@
+name: cau-evo2
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+  # CUDA toolkit (match your driver version)
+  - cudatoolkit=11.8
+
+  # Bioinformatics tools available via conda
+  - bioconda::blast>=2.14.0
+
+  - pip:
+    # PyTorch with CUDA 11.8 — choose the wheel matching your CUDA version
+    - torch>=2.0.0
+    - torchvision
+
+    # BioNeMo Framework v2.6+ — install from NVIDIA NGC or pip
+    # pip install nemo_toolkit[all]==2.6.0
+    # Refer to: https://docs.nvidia.com/bionemo-framework/latest/
+
+    # Web backend
+    - django>=4.2.0
+    - djangorestframework>=3.14.0
+    - django-cors-headers>=4.0.0
+    - fastapi>=0.100.0
+    - uvicorn[standard]>=0.23.0
+    - python-multipart>=0.0.6
+
+    # Bioinformatics
+    - biopython>=1.81
+
+    # Data / scientific
+    - numpy>=1.24.0
+    - pandas>=2.0.0
+    - scipy>=1.10.0
+
+    # Utilities
+    - pyyaml>=6.0
+    - tqdm>=4.65.0
+    - requests>=2.31.0

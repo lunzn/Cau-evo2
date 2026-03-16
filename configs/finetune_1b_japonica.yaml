@@ -1,0 +1,42 @@
+# Fine-tuning configuration for Evo2-1B on Oryza sativa Japonica
+# Usage: python finetune/train_evo2.py --config configs/finetune_1b_japonica.yaml
+
+model:
+  name: evo2_1b
+  pretrained_checkpoint: null      # Set to path of Evo2-1B pretrained checkpoint
+  sequence_length: 8192
+
+species: oryza_sativa_japonica
+
+data:
+  train_dir: data/processed/oryza_sativa_japonica/train
+  val_dir:   data/processed/oryza_sativa_japonica/val
+  test_dir:  data/processed/oryza_sativa_japonica/test
+  train_ratio: 0.85
+  val_ratio:   0.10
+  test_ratio:  0.05
+  random_seed: 12342
+  reverse_complement_augmentation: true
+
+training:
+  num_steps: 7000
+  peak_lr: 1.5e-5
+  min_lr:  1.5e-6
+  lr_warmup_steps: 100
+  lr_constant_steps: 4900
+  # Cosine decay covers remaining ~30% of steps (steps 5000–7000)
+  micro_batch_size: 4
+  global_batch_size: 16
+  weight_decay: 0.001
+  gradient_clipping: 0.5
+  dropout_hidden: 0.01
+  dropout_attention: 0.01
+
+hardware:
+  num_gpus: 4
+  gpu_type: H800   # or any NVIDIA GPU with CUDA 11.8+
+
+output:
+  checkpoint_dir: checkpoints/japonica-1b
+  save_every_n_steps: 500
+  keep_last_n_checkpoints: 3
